@@ -11,12 +11,16 @@ public class LoggingAspect {
 
     //related advices for logging
     //@Before("execution(public void addAccount())")
-    @Before("execution(public void com.seha.aop.dao.AccountDAO.addAccount())")
-    //@Before("execution(public void com.seha.aop.dao.AccountDAOImpl void addAccount())")
+    //@Before("execution(public void com.seha.aop.dao.AccountDAO.addAccount())")
+    //@Before("execution(public void com.seha.aop.dao.AccountDAOImpl.addAccount())")
+    //@Before("execution(public void add*())")
+    //@Before("execution(* void add*())")
+    //@Before("execution(void add*())")
+    //@Before("execution(* add*())")
+    @Before("execution(* add*(com.seha.aop.Account))")
     public void beforeAddAccountAdvice(){
         System.out.println("\n::::::::::: executing @Before advice on addAccount() :::::::::::::");
     }
-
 
 
 }
