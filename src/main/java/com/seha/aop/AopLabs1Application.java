@@ -30,9 +30,18 @@ public class AopLabs1Application {
 		accountDao.addAccount(new Account(),true);
 		accountDao.doWork();
 
-		//accountDao.addAccount();
+		//System.out.println("******************--*********************--*******************-------");
+		accountDao.setName("John");
+		accountDao.setServiceCode("silver");
+		System.out.println(accountDao.getName());
+		System.out.println(accountDao.getServiceCode());
+		//System.out.println("******************--*********************--*******************-------");
 
-		System.out.println();
+
+
+		//------
+
+		System.out.println("-------------------------------------------------------------------");
 		membershipDAO.addAccount();
 		membershipDAO.sleep(8);
 
