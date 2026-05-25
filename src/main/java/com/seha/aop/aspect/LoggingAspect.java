@@ -3,12 +3,31 @@ package com.seha.aop.aspect;
 
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.stereotype.Component;
 
 @Aspect
 @Component
 public class LoggingAspect {
 
+    //related advices for logging
+
+    @Pointcut("execution(* com.seha.aop.dao.*.*(..))")
+    private void forDAOPackage(){}
+
+    @Before("forDAOPackage()")
+    public void beforeAddAccountAdvice(){
+        System.out.println("\n::::::::::: executing @Before advice on addAccount() :::::::::::::");
+    }
+
+    @Before("forDAOPackage()")
+    public void performAnalytics(){
+        System.out.println("\n::::::::::: executing analytics... :::::::::::::");
+    }
+
+
+
+/*
     //related advices for logging
     //@Before("execution(public void addAccount())")
     //@Before("execution(public void com.seha.aop.dao.AccountDAO.addAccount())")
@@ -27,7 +46,6 @@ public class LoggingAspect {
     public void beforeAddAccountAdvice(){
         System.out.println("\n::::::::::: executing @Before advice on addAccount() :::::::::::::");
     }
-    //@Before("execution(* com.seha.aop.dao.*.*(..))")
 
-
+*/
 }
