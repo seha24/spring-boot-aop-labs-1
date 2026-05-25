@@ -30,7 +30,7 @@ public class AopLabs1Application {
 		accountDao.addAccount();
 		membershipDAO.addAccount();
 
-		accountDao.addAccount();
+		//accountDao.addAccount();
 	}
 
 }
