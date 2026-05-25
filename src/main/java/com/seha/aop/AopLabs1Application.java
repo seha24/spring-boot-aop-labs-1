@@ -1,6 +1,7 @@
 package com.seha.aop;
 
 import com.seha.aop.dao.AccountDAO;
+import com.seha.aop.dao.MembershipDAO;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -14,19 +15,21 @@ public class AopLabs1Application {
 	}
 
 	@Bean
-	public CommandLineRunner commandLineRunner(AccountDAO accountDao) {
+	public CommandLineRunner commandLineRunner(AccountDAO accountDao, MembershipDAO membershipDAO) {
 
 		return runner -> {
 
-			theBeforeAdvice(accountDao);
+			theBeforeAdvice(accountDao, membershipDAO);
 
 
 		};
 	}
 
-	private void theBeforeAdvice(AccountDAO accountDao) {
+	private void theBeforeAdvice(AccountDAO accountDao, MembershipDAO membershipDAO) {
 
 		accountDao.addAccount();
+		membershipDAO.addAccount();
+
 		accountDao.addAccount();
 	}
 

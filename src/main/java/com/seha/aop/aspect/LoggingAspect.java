@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 public class LoggingAspect {
 
     //related advices for logging
+    //@Before("execution(public void addAccount())")
     @Before("execution(public void addAccount())")
     public void beforeAddAccountAdvice(){
         System.out.println("\n::::::::::: executing @Before advice on addAccount() :::::::::::::");
