@@ -17,10 +17,17 @@ public class LoggingAspect {
     //@Before("execution(* void add*())")
     //@Before("execution(void add*())")
     //@Before("execution(* add*())")
-    @Before("execution(* add*(com.seha.aop.Account))")
+    //@Before("execution(* add*(com.seha.aop.Account))")
+    //@Before("execution(* add*(com.seha.aop.Account, ..))")
+    //@Before("execution(* add*(..))")
+    //@Before("execution(* com.seha..add*(..))")
+    //@Before("execution(* com.seha.aop.dao.*.add*(..))")
+    //@Before("execution(* com.seha.aop.dao.*.*(*))")
+    @Before("execution(* com.seha.aop.dao.*.*(..))")
     public void beforeAddAccountAdvice(){
         System.out.println("\n::::::::::: executing @Before advice on addAccount() :::::::::::::");
     }
+    //@Before("execution(* com.seha.aop.dao.*.*(..))")
 
 
 }

@@ -27,12 +27,15 @@ public class AopLabs1Application {
 
 	private void theBeforeAdvice(AccountDAO accountDao, MembershipDAO membershipDAO) {
 
-		accountDao.addAccount(new Account());
+		accountDao.addAccount(new Account(),true);
+		accountDao.doWork();
+
+		//accountDao.addAccount();
 
 		System.out.println();
 		membershipDAO.addAccount();
+		membershipDAO.sleep(8);
 
-		//accountDao.addAccount();
 	}
 
 }
