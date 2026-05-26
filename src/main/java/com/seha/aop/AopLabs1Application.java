@@ -33,14 +33,31 @@ public class AopLabs1Application {
 
 
 			//theAroundAdvice(accountDao, trafficFortuneService);
-			theAroundAdviceHandleException(trafficFortuneService);
+			//theAroundAdviceHandleException(trafficFortuneService);
+			theAroundAdviceRethrowException(trafficFortuneService);
 
 
 		};
 	}
 
-	private void theAroundAdviceHandleException(TrafficFortuneService trafficFortuneService) {
+	private void theAroundAdviceRethrowException(TrafficFortuneService trafficFortuneService) {
 
+		System.out.println("\n\n ================= main program  theAroundAdviceRethrowException ==================");
+		System.out.println("calling getFortune()");
+
+		boolean exceptionTrigger = true;
+
+		try {
+			String data1 = trafficFortuneService.getFortune(exceptionTrigger);
+			System.out.println(data1);
+
+		} catch (RuntimeException e) {
+			System.out.println(e.getMessage());
+		}
+
+	}
+
+	private void theAroundAdviceHandleException(TrafficFortuneService trafficFortuneService) {
 
 		System.out.println("\n\n ================= main program  theAroundAdviceHandleException ==================");
 		System.out.println("calling getFortune()");
@@ -49,7 +66,6 @@ public class AopLabs1Application {
 
 		String data1 = trafficFortuneService.getFortune(exceptionTrigger);
 		System.out.println(data1);
-
 
 	}
 

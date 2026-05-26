@@ -17,6 +17,43 @@ import java.util.List;
 //@Order(-2)
 public class LoggingAspect {
 
+
+    //@Around("execution(* com.seha.aop.service.TrafficFortuneService.getFortune(..))")
+    @Around("execution(* com.seha.aop.service.*.getFortune(..))")
+    public Object aroundGetFortune(ProceedingJoinPoint proceedingJoinPoint) throws Throwable{
+
+        //print out the method we are advising on
+        String methodSignature1 = proceedingJoinPoint.getSignature().toShortString();
+        System.out.println("(-----------------) executing @Around on method: " + methodSignature1);
+
+        //get begin timestamp
+        long begin1 = System.currentTimeMillis();
+
+        //execute the method
+        Object result1 = null;
+
+        try {
+            result1 = proceedingJoinPoint.proceed();
+        }catch (RuntimeException e){
+            //log the exception
+            System.out.println(e.getMessage());
+
+            //rethrow the exception
+            throw e;
+        }
+
+        //get end timestamp
+        long end1 = System.currentTimeMillis();
+
+        //compute duration and display
+        long duration = end1 - begin1;
+        System.out.println("duration:\t" + duration / 1000.0 + "s");
+
+        return result1;
+    }
+
+
+/*
     //@Around("execution(* com.seha.aop.service.TrafficFortuneService.getFortune(..))")
     @Around("execution(* com.seha.aop.service.*.getFortune(..))")
     public Object aroundGetFortune(ProceedingJoinPoint proceedingJoinPoint) throws Throwable{
@@ -50,6 +87,8 @@ public class LoggingAspect {
 
         return result1;
     }
+
+ */
 
 
     @After("execution(* com.seha.aop.dao.AccountDAO.findAccounts(..))")
