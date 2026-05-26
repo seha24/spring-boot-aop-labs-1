@@ -2,6 +2,7 @@ package com.seha.aop;
 
 import com.seha.aop.dao.AccountDAO;
 import com.seha.aop.dao.MembershipDAO;
+import com.seha.aop.service.TrafficFortuneService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -17,7 +18,9 @@ public class AopLabs1Application {
 	}
 
 	@Bean
-	public CommandLineRunner commandLineRunner(AccountDAO accountDao, MembershipDAO membershipDAO) {
+	public CommandLineRunner commandLineRunner(AccountDAO accountDao,
+	                                           MembershipDAO membershipDAO,
+	                                           TrafficFortuneService trafficFortuneService) {
 
 		return runner -> {
 
@@ -26,9 +29,21 @@ public class AopLabs1Application {
 
 			//theAfterThrowingAdvice(accountDao);
 
-			theAfterAdvice(accountDao);
+			//theAfterAdvice(accountDao);
+
+
+			theAroundAdvice(accountDao, trafficFortuneService);
 
 		};
+	}
+
+	private void theAroundAdvice(AccountDAO accountDao, TrafficFortuneService trafficFortuneService) {
+
+		System.out.println("\n\n ================= main program  theAroundAdvice ==================");
+		System.out.println("calling getFortune()");
+		String data1 = trafficFortuneService.getFortune();
+		System.out.println(data1);
+
 	}
 
 	private void theAfterAdvice(AccountDAO accountDao) {
