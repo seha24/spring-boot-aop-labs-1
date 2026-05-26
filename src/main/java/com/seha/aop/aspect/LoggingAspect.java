@@ -3,10 +3,7 @@ package com.seha.aop.aspect;
 
 import com.seha.aop.Account;
 import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.annotation.AfterReturning;
-import org.aspectj.lang.annotation.AfterThrowing;
-import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.*;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -18,6 +15,17 @@ import java.util.List;
 @Order(2)
 //@Order(-2)
 public class LoggingAspect {
+
+
+    @After("execution(* com.seha.aop.dao.AccountDAO.findAccounts(..))")
+    public void afterFinallyFindAccountsAdvice(JoinPoint joinPoint){
+
+        //print out the method we are advising
+        String methodSignature1 = joinPoint.getSignature().toShortString();
+        System.out.println("(-----------------) executing @After (finally) on method: " + methodSignature1);
+
+    }
+
 
     @AfterThrowing(
             pointcut = "execution(* com.seha.aop.dao.AccountDAO.findAccounts(..))",
