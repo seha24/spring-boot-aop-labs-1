@@ -27,7 +27,7 @@ public class AopLabs1Application {
 
 	private void theBeforeAdvice(AccountDAO accountDao, MembershipDAO membershipDAO) {
 
-		accountDao.addAccount(new Account(),true);
+		accountDao.addAccount(new Account("Edward","Teach"),true);
 		accountDao.doWork();
 
 		//System.out.println("******************--*********************--*******************-------");

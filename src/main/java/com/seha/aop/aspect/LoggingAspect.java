@@ -1,8 +1,11 @@
 package com.seha.aop.aspect;
 
 
+import com.seha.aop.Account;
+import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
@@ -13,8 +16,27 @@ import org.springframework.stereotype.Component;
 public class LoggingAspect {
 
     @Before("com.seha.aop.aspect.AopExpressions.forDAOPackageNoGettersSetters()")
-    public void beforeAddAccountAdvice(){
+    public void beforeAddAccountAdvice(JoinPoint joinPointMethodMetaData){
         System.out.println("\n::::::::::: executing @Before advice on addAccount() :::::::::::::");
+
+
+        //display the method signature
+        MethodSignature methodSignature1 = (MethodSignature) joinPointMethodMetaData.getSignature();
+        System.out.println("method signature:\t" + methodSignature1);
+
+        //display the method arguments
+        Object[] objects1 = joinPointMethodMetaData.getArgs();
+
+        for (var arg : objects1) {
+            System.out.println(arg);
+
+            if (arg instanceof Account account){
+                System.out.println("account name:\t" + account.getName());
+                System.out.println("account level:\t" + account.getLevel());
+            }
+        }
+
+
     }
 
 
