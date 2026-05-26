@@ -32,9 +32,25 @@ public class AopLabs1Application {
 			//theAfterAdvice(accountDao);
 
 
-			theAroundAdvice(accountDao, trafficFortuneService);
+			//theAroundAdvice(accountDao, trafficFortuneService);
+			theAroundAdviceHandleException(trafficFortuneService);
+
 
 		};
+	}
+
+	private void theAroundAdviceHandleException(TrafficFortuneService trafficFortuneService) {
+
+
+		System.out.println("\n\n ================= main program  theAroundAdviceHandleException ==================");
+		System.out.println("calling getFortune()");
+
+		boolean exceptionTrigger = true;
+
+		String data1 = trafficFortuneService.getFortune(exceptionTrigger);
+		System.out.println(data1);
+
+
 	}
 
 	private void theAroundAdvice(AccountDAO accountDao, TrafficFortuneService trafficFortuneService) {

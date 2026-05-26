@@ -29,7 +29,17 @@ public class LoggingAspect {
         long begin1 = System.currentTimeMillis();
 
         //execute the method
-        Object result1 = proceedingJoinPoint.proceed();
+        Object result1 = null;
+
+        try {
+            result1 = proceedingJoinPoint.proceed();
+        }catch (RuntimeException e){
+            //log the exception
+            System.out.println(e.getMessage());
+
+            //custom message
+            result1 = "exception is handled by the aop! - the main app will never know";
+        }
 
         //get end timestamp
         long end1 = System.currentTimeMillis();

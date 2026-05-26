@@ -21,4 +21,15 @@ public class TrafficFortuneServiceImpl implements TrafficFortuneService{
         //return a fortune
         return "traffic!";
     }
+
+    @Override
+    public String getFortune(boolean exceptionTrigger) {
+
+        if (exceptionTrigger) throw new RuntimeException("highway is closed!");
+
+        //return a fortune
+        //return "traffic!";
+        return getFortune();
+
+    }
 }
