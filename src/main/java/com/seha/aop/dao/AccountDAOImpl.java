@@ -52,6 +52,7 @@ public class AccountDAOImpl implements AccountDAO{
 
     @Override
     public List<Account> findAccounts() {
+        /*
         var accounts1 =  new ArrayList<Account>();
 
         accounts1.add(new Account("Henry","silver"));
@@ -59,6 +60,27 @@ public class AccountDAOImpl implements AccountDAO{
         accounts1.add(new Account("William","gold"));
 
         return accounts1;
+        */
+
+        return findAccounts(false);
+    }
+
+    @Override
+    public List<Account> findAccounts(boolean exceptionTrigger) {
+
+        //throw exception on purpose
+        if (exceptionTrigger){
+            throw new RuntimeException("exception triggered on purpose!");
+        }
+
+        var accounts1 =  new ArrayList<Account>();
+
+        accounts1.add(new Account("Henry","silver"));
+        accounts1.add(new Account("Thomas","platinum"));
+        accounts1.add(new Account("William","gold"));
+
+        return accounts1;
+
     }
 
     @Override

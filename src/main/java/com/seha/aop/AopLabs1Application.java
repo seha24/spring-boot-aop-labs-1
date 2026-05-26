@@ -22,9 +22,28 @@ public class AopLabs1Application {
 		return runner -> {
 
 			//theBeforeAdvice(accountDao, membershipDAO);
-			theAfterReturningAdvice(accountDao);
+			//theAfterReturningAdvice(accountDao);
+
+			theAfterThrowingAdvice(accountDao);
 
 		};
+	}
+
+	private void theAfterThrowingAdvice(AccountDAO accountDao) {
+		//call method to find the accounts
+		List<Account> accounts1 = null;
+		try {
+			boolean exceptionTrigger = true;
+			accounts1 = accountDao.findAccounts(exceptionTrigger);
+		} catch (Exception e) {
+			System.out.println("\n\n ================= main program, caught exception:" + e + "==================");
+		}
+
+		//display the accounts
+		System.out.println("\n\n ================= main program  theAfterThrowingAdvice ==================");
+		System.out.println(accounts1);
+		System.out.println("================= main program  theAfterThrowingAdvice ==================\n\n ");
+
 	}
 
 	private void theAfterReturningAdvice(AccountDAO accountDao) {

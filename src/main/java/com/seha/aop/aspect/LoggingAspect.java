@@ -4,6 +4,7 @@ package com.seha.aop.aspect;
 import com.seha.aop.Account;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.reflect.MethodSignature;
@@ -17,6 +18,20 @@ import java.util.List;
 @Order(2)
 //@Order(-2)
 public class LoggingAspect {
+
+    @AfterThrowing(
+            pointcut = "execution(* com.seha.aop.dao.AccountDAO.findAccounts(..))",
+            throwing = "theException"
+    )
+    public void afterThrowingFindAccounts(JoinPoint joinPoint, Throwable theException){
+
+        //print out the method we are advising
+        String methodSignature1 = joinPoint.getSignature().toShortString();
+        System.out.println(":(:(:(:(:(:(: executing @AfterThrowing on method: " + methodSignature1);
+
+        //log the exception
+        System.out.println(":(:(:(:(:(:(: executing @AfterThrowing on method: " + theException);
+    }
 
 
     // advice @AfterReturning in the findAccounts() method
