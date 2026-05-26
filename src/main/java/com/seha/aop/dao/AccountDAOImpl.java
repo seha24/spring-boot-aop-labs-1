@@ -4,7 +4,9 @@ import com.seha.aop.Account;
 import org.springframework.stereotype.Repository;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Repository
 public class AccountDAOImpl implements AccountDAO{
@@ -46,6 +48,17 @@ public class AccountDAOImpl implements AccountDAO{
     public boolean doWork() {
         System.out.println(getClass() + " - " + " doWork() - " + dateFormat.format(new Date(System.currentTimeMillis())));
         return false;
+    }
+
+    @Override
+    public List<Account> findAccounts() {
+        var accounts1 =  new ArrayList<Account>();
+
+        accounts1.add(new Account("Henry","silver"));
+        accounts1.add(new Account("Thomas","platinum"));
+        accounts1.add(new Account("William","gold"));
+
+        return accounts1;
     }
 
     @Override

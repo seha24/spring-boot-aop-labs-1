@@ -3,17 +3,41 @@ package com.seha.aop.aspect;
 
 import com.seha.aop.Account;
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Aspect
 @Component
 @Order(2)
 //@Order(-2)
 public class LoggingAspect {
+
+
+    // advice @AfterReturning in the findAccounts() method
+    @AfterReturning(
+            pointcut = "execution(* com.seha.aop.dao.AccountDAO.findAccounts(..))",
+            returning = "res"
+    )
+    public void afterReturningFindAccounts(JoinPoint joinPoint, List<Account> res){
+
+        //print out the method we are advising
+        String methodSignature1 = joinPoint.getSignature().toShortString();
+        System.out.println("~~~~~~~~>>> executing @AfterRetunrning on method: " + methodSignature1);
+
+        //print out the return of the method we are advising
+        System.out.println("~~~~~~~~>>> result is: " + res);
+    }
+
+
+
+
+
 
     @Before("com.seha.aop.aspect.AopExpressions.forDAOPackageNoGettersSetters()")
     public void beforeAddAccountAdvice(JoinPoint joinPointMethodMetaData){

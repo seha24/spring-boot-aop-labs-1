@@ -7,6 +7,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
+import java.util.List;
+
 @SpringBootApplication
 public class AopLabs1Application {
 
@@ -19,10 +21,21 @@ public class AopLabs1Application {
 
 		return runner -> {
 
-			theBeforeAdvice(accountDao, membershipDAO);
-
+			//theBeforeAdvice(accountDao, membershipDAO);
+			theAfterReturningAdvice(accountDao);
 
 		};
+	}
+
+	private void theAfterReturningAdvice(AccountDAO accountDao) {
+
+		//call method to find the accounts
+		List<Account> accounts1 = accountDao.findAccounts();
+
+		//display the accounts
+		System.out.println("\n\n ================= main program  theAfterReturningAdvice ==================");
+		System.out.println(accounts1);
+		System.out.println("================= main program  theAfterReturningAdvice ==================\n\n ");
 	}
 
 	private void theBeforeAdvice(AccountDAO accountDao, MembershipDAO membershipDAO) {
@@ -31,8 +44,8 @@ public class AopLabs1Application {
 		accountDao.doWork();
 
 		//System.out.println("******************--*********************--*******************-------");
-		accountDao.setName("John");
-		accountDao.setServiceCode("silver");
+		//accountDao.setName("John");
+		//accountDao.setServiceCode("silver");
 		System.out.println(accountDao.getName());
 		System.out.println(accountDao.getServiceCode());
 		//System.out.println("******************--*********************--*******************-------");
