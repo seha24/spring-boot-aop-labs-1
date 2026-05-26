@@ -32,11 +32,22 @@ public class LoggingAspect {
 
         //print out the return of the method we are advising
         System.out.println("~~~~~~~~>>> result is: " + res);
+
+        //post-process the data
+        // ----- convert the accounts name to uppercase
+
+        convertAccountNamesToUppercase(res);
+        System.out.println("~~~~~~~~>>> result is: " + res);
+
     }
 
+    private void convertAccountNamesToUppercase(List<Account> res) {
+        for (var account : res){
+            String upperCaseName1 = account.getName().toUpperCase();
+            account.setName(upperCaseName1);
+        }
 
-
-
+    }
 
 
     @Before("com.seha.aop.aspect.AopExpressions.forDAOPackageNoGettersSetters()")
